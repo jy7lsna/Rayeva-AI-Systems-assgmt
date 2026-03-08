@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model CategoryLog {
+  id                Int      @id @default(autoincrement())
+  productName       String
+  description       String
+  primaryCategory   String
+  subCategory       String
+  seoTags           String   // JSON stringified array
+  sustainabilityTags String   // JSON stringified array
+  rawAiResponse     String   // Good for debugging and logging
+  createdAt         DateTime @default(now())
+}
+
+model ProposalLog {
+  id                Int      @id @default(autoincrement())
+  clientName        String
+  focusArea         String
+  budgetLimit       Float
+  allocatedBudget   Float
+  productMix        String   // JSON stringified array of products with allocations
+  costBreakdown     String   // JSON stringified 
+  impactSummary     String
+  rawAiResponse     String
+  createdAt         DateTime @default(now())
+}
+
+model ApiLog {
+  id                Int      @id @default(autoincrement())
+  endpoint          String
+  requestPayload    String   // JSON string
+  promptUsed        String?
+  aiResponse        String?
+  error             String?
+  durationMs        Int?
+  createdAt         DateTime @default(now())
+}
